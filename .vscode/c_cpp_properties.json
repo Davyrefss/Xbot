@@ -1,0 +1,42 @@
+{
+    "configurations": [
+        {
+            "name": "ROS2",
+            "compilerPath": "/usr/bin/g++",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "linux-gcc-x64",
+            "includePath": [
+                // ros2-jazzzy--source
+                "/opt/ros/jazzy/include/**",
+
+                // xbot_ws--simulation
+                "${workspaceFolder}/ros2_ws_jazzy/xbot_ws/src/xbot_test/**",
+                "${workspaceFolder}/ros2_ws_jazzy/xbot_ws/src/xbot_test_python/**",
+                "${workspaceFolder}/ros2_ws_jazzy/xbot_ws/src/robot_description/**",
+                "${workspaceFolder}/ros2_ws_jazzy/xbot_ws/src/xbot_nav/**",
+                "${workspaceFolder}/ros2_ws_jazzy/xbot_ws/src/xbot_slam/**",
+                "${workspaceFolder}/ros2_ws_jazzy/xbot_ws/src/xbot_teleop/**",
+                
+                // rasp_ws--raspberrypi
+                "${workspaceFolder}/ros2_ws_jazzy/rasp_ws/src/robot_description/**",
+                "${workspaceFolder}/ros2_ws_jazzy/rasp_ws/src/xbot_hardware/**",
+                "${workspaceFolder}/ros2_ws_jazzy/rasp_ws/src/xbot_serial/**",
+                "${workspaceFolder}/ros2_ws_jazzy/rasp_ws/src/xbot_slam/**",
+                "${workspaceFolder}/ros2_ws_jazzy/rasp_ws/src/ydlidar_ros2_driver/**"
+                // xbot_monitor_ws--monitor
+
+            ],
+            "compileCommands": [
+                "${workspaceFolder}/ros2_ws_jazzy/xbot_ws/build/xbot_test/compile_commands.json",
+                "${workspaceFolder}/ros2_ws_jazzy/xbot_ws/build/robot_description/compile_commands.json",
+                "${workspaceFolder}/ros2_ws_jazzy/xbot_ws/build/xbot_nav/compile_commands.json",
+                "${workspaceFolder}/ros2_ws_jazzy/xbot_ws/build/xbot_slam/compile_commands.json",
+                "${workspaceFolder}/ros2_ws_jazzy/xbot_ws/build/xbot_teleop/compile_commands.json"
+
+            ]
+            
+        }
+    ],
+    "version": 4
+}

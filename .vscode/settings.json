@@ -1,0 +1,10 @@
+{
+    "cmake.autoDetectSourceDirectory": false,
+    "commentTranslate.source": "Bing",
+    "cmake.ignoreCMakeListsMissing": true,
+    // 隐藏文件或文件夹
+    "files.exclude": {
+        "ros2_ws_jazzy": true,
+        ".vscode": true
+    }
+}
