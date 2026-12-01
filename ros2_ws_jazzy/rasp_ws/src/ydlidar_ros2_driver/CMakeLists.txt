@@ -23,6 +23,18 @@ find_package(std_srvs REQUIRED)
 ############## YDLIDAR SDK START#####################################
 #find ydlidar_sdk package
 find_package(ydlidar_sdk REQUIRED)
+# The SDK installs its config under <libdir>/cmake/ydlidar_sdk and may omit its library directory.
+unset(YDLIDAR_SDK_LIBRARY CACHE)
+find_library(YDLIDAR_SDK_LIBRARY NAMES ydlidar_sdk
+  HINTS ${YDLIDAR_SDK_LIBRARY_DIRS} "${ydlidar_sdk_DIR}/../.." "${ydlidar_sdk_DIR}"
+  NO_DEFAULT_PATH)
+if(NOT YDLIDAR_SDK_LIBRARY)
+  find_library(YDLIDAR_SDK_LIBRARY NAMES ydlidar_sdk)
+endif()
+if(NOT YDLIDAR_SDK_LIBRARY)
+  message(FATAL_ERROR "YDLidar SDK configuration found at '${ydlidar_sdk_DIR}', but the SDK library could not be found.")
+endif()
+list(REMOVE_ITEM YDLIDAR_SDK_LIBRARIES ydlidar_sdk)
 ############## YDLIDAR SDK END#####################################
 
 #Include directories
@@ -51,6 +63,7 @@ ament_target_dependencies(${PROJECT_NAME}_node
     )
 
 target_link_libraries(${PROJECT_NAME}_node
+    "${YDLIDAR_SDK_LIBRARY}"
     ${YDLIDAR_SDK_LIBRARIES})
 
 #---------------------------------------------------------------------------------------
