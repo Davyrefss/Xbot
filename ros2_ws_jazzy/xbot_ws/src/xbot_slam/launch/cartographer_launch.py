@@ -9,10 +9,6 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     slam_share = get_package_share_directory('xbot_slam')
-    cartographer_share = get_package_share_directory('cartographer_ros')
-
-    # 文件path
-    params_file = os.path.join(slam_share, 'config', 'cartographer_params_online.lua')
 
     # carto 节点
     carto_node = Node(

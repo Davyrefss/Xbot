@@ -1,4 +1,6 @@
-"""Launch the Gazebo world, XBot model, and ROS bridge."""
+"""
+Launch the Gazebo world, XBot model, and ROS bridge.
+"""
 
 import os
 from pathlib import Path
@@ -28,8 +30,7 @@ def generate_launch_description():
 
     arguments = [
         DeclareLaunchArgument(
-            'world', default_value=str(sim_share / 'worlds' / 'xbot_rooms.world'),
-            description='Gazebo world file'),
+            'world', default_value=str(sim_share / 'worlds' / 'xbot_rooms.world')),
         DeclareLaunchArgument(
             'headless', default_value='false',
             description='Run Gazebo server with headless sensor rendering'),
@@ -43,8 +44,8 @@ def generate_launch_description():
         DeclareLaunchArgument('z_pose', default_value='0.08'),
         DeclareLaunchArgument('yaw', default_value='0.0'),
         DeclareLaunchArgument(
-            'software_gl', default_value=IfElseSubstitution(headless, 'false', 'true'),
-            description='Force Mesa software rendering (defaults to false with headless EGL)'),
+            'software_gl', default_value='false',
+            description='Force Mesa software rendering when explicitly enabled'),
         DeclareLaunchArgument(
             'qt_xcb', default_value='true',
             description='Force Qt to use the X11/xcb backend'),

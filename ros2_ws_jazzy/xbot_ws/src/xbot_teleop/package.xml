@@ -3,7 +3,7 @@
 <package format="3">
   <name>xbot_teleop</name>
   <version>0.0.0</version>
-  <description>joystick teleop</description>
+  <description>Keyboard and joystick teleoperation for XBot</description>
   <maintainer email="verity3261447913@163.com">Davy-Refss</maintainer>
   <license>Apache-2.0</license>
 
@@ -11,6 +11,9 @@
   <exec_depend>teleop_twist_joy</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>rcl_interfaces</exec_depend>
+  <exec_depend>rclpy</exec_depend>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

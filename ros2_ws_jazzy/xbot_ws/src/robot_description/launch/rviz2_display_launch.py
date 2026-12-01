@@ -1,4 +1,7 @@
-"""Display the XBot model in RViz."""
+"""
+Display the XBot model in RViz.
+
+"""
 
 import os
 
@@ -7,7 +10,6 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
-
 
 def generate_launch_description():
     desc_share = get_package_share_directory('robot_description')

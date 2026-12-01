@@ -96,10 +96,14 @@ def generate_launch_description():
             'params_file',
             default_value=os.path.join(nav_share, 'config', 'nav2_params.yaml'),
             description='Nav2 参数文件'),
-        DeclareLaunchArgument('autostart', default_value='true',
-                              description='自动完成 lifecycle configure/activate'),
-        DeclareLaunchArgument('use_composition', default_value='True',
-                              description='true=所有 nav2 节点跑在一个容器进程里, 省 CPU'),
+        DeclareLaunchArgument(
+            'autostart', 
+            default_value='true',
+            description='自动完成 lifecycle configure/activate'),
+        DeclareLaunchArgument(
+            'use_composition', 
+            default_value='True',
+            description='true=所有 nav2 节点跑在一个容器进程里, 省 CPU'),
         DeclareLaunchArgument(
             'rviz_config',
             default_value=os.path.join(nav2_share, 'rviz', 'nav2_default_view.rviz'),

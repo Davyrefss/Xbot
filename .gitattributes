@@ -11,6 +11,7 @@
 *.xml    text eol=lf
 
 # 二进制文件，禁止任何转换
+# davyrefss@raspberrypi5:567
 *.SLDPRT binary
 *.SLDASM binary
 *.STEP   binary
