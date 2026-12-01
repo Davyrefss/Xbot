@@ -10,7 +10,7 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
-# find_package(hardware_interface REQUIRED)
+find_package(hardware_interface REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
 find_package(xbot_serial REQUIRED)
 find_package(pluginlib REQUIRED)
@@ -25,7 +25,7 @@ target_include_directories(xbot_system PUBLIC
   $<INSTALL_INTERFACE:include>
 )
 ament_target_dependencies(xbot_system
-  # hardware_interface
+  hardware_interface
   pluginlib
   rclcpp
   rclcpp_lifecycle
