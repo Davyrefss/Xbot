@@ -26,7 +26,7 @@ def generate_launch_description():
     )
     port_declare = DeclareLaunchArgument(
         'port',
-        default_value='/dev/ttyUSB1',
+        default_value='/dev/ttyUSB0',
         description='Serial port to which the YDLIDAR is connected'
     )
 

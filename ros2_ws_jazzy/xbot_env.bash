@@ -36,3 +36,12 @@ xbot_sim() {
     export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
     unset ROS_LOCALHOST_ONLY ROS_STATIC_PEERS
 }
+
+xbot_rasp() {
+    source "$_xbot_env_dir/rasp_ws/install/setup.bash" || return
+
+    export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+    export ROS_DOMAIN_ID=77
+    export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+    unset ROS_LOCALHOST_ONLY ROS_STATIC_PEERS
+}
